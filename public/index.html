@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curadas para Amar — Encontro de mulheres</title>
+<meta name="description" content="Um lugar de acolhimento, oração e formação para mulheres que desejam viver a cura interior à luz da fé católica. Próxima edição em 2027.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#inicio">
+      <img src="/images/logo.svg" alt="Logo Curadas para Amar" class="brand-logo">
+      <span class="brand-name">Curadas para Amar</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#encontro">Encontro</a>
+      <a href="#conteudos">Conteúdos</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#lojinha">Lojinha</a>
+      <a href="#interesse" class="nav-cta">Tenho interesse</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- Carrossel estilo portal de notícias -->
+  <section class="carousel" id="carousel" aria-roledescription="carrossel" aria-label="Destaques">
+    <div class="carousel-viewport" id="carouselViewport">
+      <div class="carousel-track" id="carouselTrack"></div>
+      <button class="carousel-arrow prev" id="carouselPrev" aria-label="Slide anterior">‹</button>
+      <button class="carousel-arrow next" id="carouselNext" aria-label="Próximo slide">›</button>
+      <div class="carousel-progress" id="carouselProgress"></div>
+    </div>
+    <div class="carousel-bar wrap">
+      <div class="carousel-counter"><span id="carouselCounter">1 / 4</span></div>
+      <button class="carousel-toggle" id="carouselToggle" aria-label="Pausar apresentação">⏸ Pausar</button>
+      <div class="carousel-thumbs" id="carouselThumbs" role="tablist" aria-label="Destaques"></div>
+    </div>
+  </section>
+
+  <!-- Boas-vindas / versículo -->
+  <section class="welcome wrap">
+    <img src="/images/logo.svg" alt="" class="welcome-logo">
+    <h1 id="welcomeTitle">Curadas para amar, amadas para curar</h1>
+    <p class="welcome-text" id="welcomeText"></p>
+    <blockquote class="verse">
+      <p id="verseText"></p>
+      <cite id="verseRef"></cite>
+    </blockquote>
+  </section>
+
+  <!-- Sobre -->
+  <section class="section" id="sobre">
+    <div class="wrap">
+      <p class="kicker">O projeto</p>
+      <h2>Sobre o Curadas para Amar</h2>
+      <p class="lead" id="aboutBig"></p>
+      <p id="aboutText"></p>
+      <div class="pillars">
+        <article><span class="pillar-ico">🙏</span><h3>Acolhimento</h3><p>Um espaço seguro onde cada mulher é acolhida como é, com sua história, suas dores e suas esperanças.</p></article>
+        <article><span class="pillar-ico">📖</span><h3>Formação</h3><p>Conteúdos de formação e oração para viver a cura interior à luz da fé católica, durante o ano inteiro.</p></article>
+        <article><span class="pillar-ico">🤍</span><h3>Comunidade</h3><p>Uma comunidade que reza junta — e uma amizade que continua depois do encontro.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Encontro -->
+  <section class="section section-alt" id="encontro">
+    <div class="wrap encounter-grid">
+      <div>
+        <p class="kicker">Encontro anual</p>
+        <h2 id="encounterTitle">Encontro Curadas para Amar</h2>
+        <p class="encounter-soon">Em breve, maiores informações sobre o Curadas para Amar 2027</p>
+        <p id="encounterDesc"></p>
+        <dl class="encounter-meta" id="encounterMeta"></dl>
+        <a class="btn btn-primary" href="#interesse">Quero ser avisada — Tenho interesse</a>
+      </div>
+      <figure class="encounter-photo">
+        <img id="encounterPhoto" src="/images/igreja-cheia.jpg" alt="Igreja cheia de mulheres no encontro">
+        <figcaption>Última edição: 3º Encontro, em 28/11/2026</figcaption>
+      </figure>
+    </div>
+    <div class="wrap last-edition">
+      <h3>Última edição</h3>
+      <ul>
+        <li><strong>Data:</strong> 28/11/2026</li>
+        <li><strong>Pregadora:</strong> Ziza Fernandes</li>
+        <li><strong>Tema:</strong> “O Teu Amor me trouxe de volta”</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Conteúdos -->
+  <section class="section" id="conteudos">
+    <div class="wrap">
+      <p class="kicker">Conteúdos &amp; notícias</p>
+      <h2>Para rezar, refletir e crescer</h2>
+      <div class="filters" id="postFilters" role="group" aria-label="Filtrar conteúdos">
+        <button data-filter="todos" class="active">Todos</button>
+        <button data-filter="reflexao">Reflexão</button>
+        <button data-filter="formacao">Formação</button>
+        <button data-filter="noticia">Notícia</button>
+      </div>
+      <div class="cards" id="postCards"></div>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section class="section section-alt" id="galeria">
+    <div class="wrap">
+      <p class="kicker">Galeria</p>
+      <h2>Momentos do encontro</h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Lojinha -->
+  <section class="section" id="lojinha">
+    <div class="wrap">
+      <p class="kicker">Lojinha</p>
+      <h2>Leve o projeto com você</h2>
+      <img class="shop-banner" src="/images/pregadora.jpg" alt="Pregadora no encontro">
+      <div class="cards shop-cards" id="productCards"></div>
+      <p class="shop-note">Os valores e as formas de compra serão divulgados em breve. A venda online com pagamento será ativada na próxima etapa do projeto.</p>
+    </div>
+  </section>
+
+  <!-- Tenho interesse -->
+  <section class="section section-alt" id="interesse">
+    <div class="wrap interest-grid">
+      <div>
+        <p class="kicker">Próxima edição · 2027</p>
+        <h2>Tenho interesse</h2>
+        <p>Deixe seu nome na lista de interessadas para ser avisada quando surgirem as informações da próxima edição.</p>
+        <p class="interest-note"><strong>Não é uma inscrição.</strong> Ninguém está se inscrevendo agora — é só uma lista de interessadas, sem compromisso e sem pagamento.</p>
+      </div>
+      <form id="interestForm" class="interest-form" novalidate>
+        <label>Nome completo
+          <input type="text" name="name" required minlength="2" placeholder="Seu nome" autocomplete="name">
+        </label>
+        <label>WhatsApp
+          <input type="tel" name="whatsapp" placeholder="(00) 00000-0000" autocomplete="tel">
+        </label>
+        <label>E-mail
+          <input type="email" name="email" placeholder="voce@email.com" autocomplete="email">
+        </label>
+        <label>Observações (opcional)
+          <textarea name="notes" rows="3" placeholder="Ex.: quero ir com uma amiga, tenho interesse em ajudar na organização..."></textarea>
+        </label>
+        <p class="form-hint">Informe WhatsApp ou e-mail para conseguirmos avisar você.</p>
+        <button type="submit" class="btn btn-primary">Quero ser avisada</button>
+        <p class="form-msg" id="interestMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Redes sociais -->
+  <section class="section social">
+    <div class="wrap">
+      <h2>Acompanhe o projeto</h2>
+      <p>Novidades, bastidores e avisos oficiais no Instagram.</p>
+      <a class="btn btn-outline" id="instagramBtn" href="https://www.instagram.com/curadasparaamar_sn" target="_blank" rel="noopener">Instagram @curadasparaamar_sn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <img src="/images/logo.svg" alt="Logo Curadas para Amar" class="footer-logo">
+      <p>Curadas para Amar — encontro de mulheres, fé, cura e amor. Um projeto de nível nacional, para mulheres de todo o Brasil.</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <a href="#sobre">Sobre</a>
+      <a href="#encontro">Encontro</a>
+      <a href="#conteudos">Conteúdos</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#lojinha">Lojinha</a>
+      <a href="#interesse">Tenho interesse</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Curadas para Amar</span>
+    <a href="/admin.html" class="team-link">Área da equipe</a>
+  </div>
+</footer>
+
+<!-- Leitor de conteúdo -->
+<div class="modal" id="postModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <p class="kicker" id="postModalTag"></p>
+    <h3 id="postModalTitle"></h3>
+    <div class="modal-body" id="postModalBody"></div>
+  </article>
+</div>
+
+<!-- Lightbox da galeria -->
+<div class="modal" id="lightbox" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <figure class="lightbox-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

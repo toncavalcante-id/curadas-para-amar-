@@ -1,0 +1,53 @@
+/* Painel — Curadas para Amar */
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#33261f;background:#fdf6f1;line-height:1.55}
+a{color:#b4552f}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;background:#fff;border-bottom:1px solid #ecd5cc;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#7a2e3a;font-size:1.1rem}
+.brand img{width:44px;height:44px;border-radius:50%}
+.admin-top-right{display:flex;align-items:center;gap:14px}
+.link{color:#b4552f;text-decoration:none}
+.btn{padding:10px 18px;border-radius:999px;border:2px solid #b4552f;font-family:inherit;font-size:.95rem;cursor:pointer}
+.btn-primary{background:#b4552f;color:#fff}
+.btn-primary:hover{background:#96421f}
+.btn-outline{background:#fff;color:#b4552f}
+.btn-ghost{background:none;border-color:#d8c4bb;color:#6d5b52}
+.btn-danger{background:#a32d2d;border-color:#a32d2d;color:#fff}
+.btn-sm{padding:5px 12px;font-size:.88rem}
+.card{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(122,46,58,.10);padding:22px;margin:18px 0}
+.auth-card{max-width:520px;margin:48px auto}
+.auth-card h1{color:#7a2e3a;margin-top:0}
+.form{display:flex;flex-direction:column;gap:12px}
+.form label{display:flex;flex-direction:column;gap:5px;font-weight:700}
+.form input,.form textarea,.form select{font-family:inherit;font-size:1rem;padding:10px 12px;border:1.5px solid #ecd5cc;border-radius:10px;background:#fffdfb}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid #b4552f}
+.check{flex-direction:row!important;align-items:center;gap:8px}
+.msg{font-weight:700;margin:6px 0 0}
+.msg.ok{color:#5f6d52}.msg.err{color:#a32d2d}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.tabs button{border:1.5px solid #b4552f;background:#fff;color:#b4552f;border-radius:999px;padding:8px 15px;cursor:pointer;font-family:inherit;font-size:.95rem}
+.tabs button.active{background:#b4552f;color:#fff}
+.tab h2{color:#7a2e3a}
+.hint{color:#6d5b52;background:#fff;border-left:4px solid #7d8b6f;border-radius:0 12px 12px 0;padding:12px 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:16px 0}
+.stats div{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 6px 18px rgba(122,46,58,.08)}
+.stats b{display:block;font-size:1.9rem;color:#7a2e3a}
+.table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(122,46,58,.08)}
+.table th,.table td{padding:10px 12px;text-align:left;border-bottom:1px solid #f0e2db;vertical-align:top}
+.table th{color:#7a2e3a;font-size:.9rem}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.list-item{background:#fff;border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(122,46,58,.08)}
+.list-item h3{margin:0 0 4px;color:#7a2e3a}
+.list-item p{margin:4px 0;color:#6d5b52}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+.grid-item{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(122,46,58,.08)}
+.grid-item img{width:100%;height:170px;object-fit:cover}
+.grid-item .body{padding:12px}
+.grid-item p{margin:4px 0;font-size:.92rem}
+.empty{color:#6d5b52}
+.footer-note{text-align:center;color:#6d5b52;padding:24px 20px 40px;font-size:.92rem}
+.badge{display:inline-block;background:#f7e8e2;color:#96421f;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
+.badge.green{background:#e6efe0;color:#5f6d52}
+@media (max-width:640px){.admin-top{flex-wrap:wrap}.table{display:block;overflow-x:auto}}
