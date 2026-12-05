@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — Curadas para Amar</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<div class="admin">
+  <header class="admin-top">
+    <a class="brand" href="/">
+      <img src="/images/logo.svg" alt="Logo Curadas para Amar">
+      <span>Curadas para Amar · <strong>Painel</strong></span>
+    </a>
+    <div class="admin-top-right">
+      <span id="whoami"></span>
+      <a href="/" class="link">Ver site</a>
+      <button id="logoutBtn" class="btn btn-ghost" hidden>Sair</button>
+    </div>
+  </header>
+
+  <!-- Login / primeiro acesso -->
+  <main class="wrap" id="authView" hidden>
+    <section class="card auth-card">
+      <h1 id="authTitle">Entrar no painel</h1>
+      <p id="authHelp">Acesso restrito à equipe. Só administradores criam contas — não existe cadastro público.</p>
+      <form id="loginForm" class="form">
+        <label>Usuário <input type="text" name="username" required autocomplete="username" placeholder="seu usuário"></label>
+        <label>Senha <input type="password" name="password" required autocomplete="current-password" placeholder="sua senha"></label>
+        <button class="btn btn-primary" type="submit">Entrar</button>
+        <p class="msg" id="loginMsg" role="status"></p>
+      </form>
+      <form id="setupForm" class="form" hidden>
+        <p><strong>Primeiro acesso:</strong> crie a conta administradora. Ela será a única que pode criar contas para a equipe. Guarde bem usuário e senha.</p>
+        <label>Nome <input type="text" name="name" required placeholder="Ex.: Wellington"></label>
+        <label>Usuário <input type="text" name="username" required autocomplete="username" placeholder="Ex.: wellington"></label>
+        <label>Senha (mín. 8 caracteres) <input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+        <button class="btn btn-primary" type="submit">Criar conta administradora</button>
+        <p class="msg" id="setupMsg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Painel -->
+  <main class="wrap" id="panelView" hidden>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Seções do painel">
+      <button data-tab="overview" class="active">Visão geral</button>
+      <button data-tab="interests">Interessadas</button>
+      <button data-tab="posts">Conteúdos</button>
+      <button data-tab="gallery">Galeria</button>
+      <button data-tab="products">Lojinha</button>
+      <button data-tab="settings">Textos do site</button>
+      <button data-tab="users" id="usersTabBtn">Contas de acesso</button>
+      <button data-tab="account">Minha conta</button>
+    </nav>
+
+    <section class="tab" id="tab-overview">
+      <h2>Visão geral</h2>
+      <div class="stats" id="stats"></div>
+      <p class="hint">O site público fica em <a href="/">curadasparaamar.com</a> (depois do deploy). O botão do painel <strong>não aparece</strong> para o público — só este link discreto no rodapé, a “Área da equipe”.</p>
+    </section>
+
+    <section class="tab" id="tab-interests" hidden>
+      <h2>Interessadas na próxima edição (2027)</h2>
+      <p>Lista de quem deixou o nome em “Tenho interesse”. Não é inscrição — é só a lista para avisar quando surgirem as informações.</p>
+      <div class="row">
+        <button class="btn btn-outline" id="exportCsvBtn">Baixar CSV</button>
+        <button class="btn btn-ghost" id="reloadInterestsBtn">Atualizar</button>
+      </div>
+      <table class="table" id="interestsTable">
+        <thead><tr><th>Nome</th><th>WhatsApp</th><th>E-mail</th><th>Observações</th><th>Data</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty" id="interestsEmpty" hidden>Ninguém na lista ainda.</p>
+    </section>
+
+    <section class="tab" id="tab-posts" hidden>
+      <h2>Conteúdos &amp; notícias</h2>
+      <form class="card form" id="postForm">
+        <input type="hidden" name="id">
+        <label>Título <input type="text" name="title" required></label>
+        <label>Categoria
+          <select name="category">
+            <option value="reflexao">Reflexão</option>
+            <option value="formacao">Formação</option>
+            <option value="noticia">Notícia</option>
+          </select>
+        </label>
+        <label>Rótulo de data <input type="text" name="dateLabel" placeholder="Ex.: Reflexão, Formação, Notícia"></label>
+        <label>Resumo <textarea name="excerpt" rows="2"></textarea></label>
+        <label>Texto completo <textarea name="body" rows="8" required></textarea></label>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Salvar conteúdo</button>
+          <button class="btn btn-ghost" type="button" id="postCancelBtn">Limpar</button>
+        </div>
+        <p class="msg" id="postMsg"></p>
+      </form>
+      <div id="postList" class="list"></div>
+    </section>
+
+    <section class="tab" id="tab-gallery" hidden>
+      <h2>Galeria &amp; carrossel</h2>
+      <form class="card form" id="uploadForm">
+        <label>Foto (JPG, PNG ou WebP, até 8 MB) <input type="file" id="uploadFile" accept="image/jpeg,image/png,image/webp" required></label>
+        <label>Legenda <input type="text" name="caption" placeholder="Ex.: Mulheres em oração"></label>
+        <label>Categoria
+          <select name="category">
+            <option value="galeria">Galeria</option>
+            <option value="encontro">Encontro</option>
+            <option value="destaque">Destaque (carrossel)</option>
+            <option value="loja">Lojinha</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="isCarousel"> Mostrar no carrossel da home</label>
+        <label>Texto do carrossel (só se for destaque) <input type="text" name="carouselTitle" placeholder="Título do slide"></label>
+        <label>Descrição do carrossel <input type="text" name="carouselText" placeholder="Texto curto do slide"></label>
+        <label>Etiqueta do carrossel <input type="text" name="carouselTag" placeholder="Ex.: Encontro anual"></label>
+        <button class="btn btn-primary" type="submit">Enviar foto</button>
+        <p class="msg" id="uploadMsg"></p>
+      </form>
+      <div id="galleryList" class="grid"></div>
+    </section>
+
+    <section class="tab" id="tab-products" hidden>
+      <h2>Lojinha</h2>
+      <p>Preço vazio = “Preço em definição” no site. O pagamento online (Mercado Pago) será ativado numa próxima etapa.</p>
+      <form class="card form" id="productForm">
+        <input type="hidden" name="id">
+        <label>Nome <input type="text" name="name" required></label>
+        <label>Emoji <input type="text" name="emoji" placeholder="👕"></label>
+        <label>Descrição <textarea name="description" rows="2"></textarea></label>
+        <label>Preço em reais (vazio = em definição) <input type="number" name="price" min="0" step="0.01" placeholder="Ex.: 59.90"></label>
+        <label class="check"><input type="checkbox" name="active" checked> Ativo (visível no site)</label>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Salvar produto</button>
+          <button class="btn btn-ghost" type="button" id="productCancelBtn">Limpar</button>
+        </div>
+        <p class="msg" id="productMsg"></p>
+      </form>
+      <div id="productList" class="list"></div>
+    </section>
+
+    <section class="tab" id="tab-settings" hidden>
+      <h2>Textos do site &amp; encontro</h2>
+      <p>Os textos aqui alimentam o site público. Deixe <strong>local e valor vazios</strong> enquanto não estiverem definidos — eles somem do site automaticamente.</p>
+      <form class="card form" id="settingsForm">
+        <label>Texto de boas-vindas <textarea name="welcomeText" rows="3"></textarea></label>
+        <label>Versículo <input type="text" name="verse"></label>
+        <label>Referência do versículo <input type="text" name="verseRef"></label>
+        <label>Sobre — destaque <textarea name="aboutBig" rows="2"></textarea></label>
+        <label>Sobre — texto <textarea name="aboutText" rows="4"></textarea></label>
+        <label>Título do encontro <input type="text" name="encounterTitle"></label>
+        <label>Data do encontro (texto livre, ex.: 2027) <input type="text" name="encounterDateText"></label>
+        <label>Público <input type="text" name="encounterAudience"></label>
+        <label>Local (vazio = não aparece) <input type="text" name="encounterLocationText"></label>
+        <label>Valor (vazio = não aparece) <input type="text" name="encounterPriceText"></label>
+        <label>Descrição do encontro <textarea name="encounterDesc" rows="4"></textarea></label>
+        <label>Instagram (URL) <input type="url" name="instagramUrl"></label>
+        <label>WhatsApp (texto/número exibido) <input type="text" name="whatsappText"></label>
+        <button class="btn btn-primary" type="submit">Salvar textos</button>
+        <p class="msg" id="settingsMsg"></p>
+      </form>
+    </section>
+
+    <section class="tab" id="tab-users" hidden>
+      <h2>Contas de acesso</h2>
+      <p>Só administradores veem esta aba. <strong>Editor</strong> edita o site, mas não cria contas. <strong>Administrador</strong> pode tudo, inclusive criar outros administradores.</p>
+      <form class="card form" id="userForm">
+        <label>Nome <input type="text" name="name" required></label>
+        <label>Usuário <input type="text" name="username" required></label>
+        <label>Senha (mín. 8 caracteres) <input type="password" name="password" required minlength="8"></label>
+        <label>Papel
+          <select name="role">
+            <option value="editor">Editor</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Criar conta</button>
+        <p class="msg" id="userMsg"></p>
+      </form>
+      <div id="userList" class="list"></div>
+    </section>
+
+    <section class="tab" id="tab-account" hidden>
+      <h2>Minha conta</h2>
+      <form class="card form" id="passwordForm">
+        <label>Senha atual <input type="password" name="currentPassword" required></label>
+        <label>Nova senha (mín. 8 caracteres) <input type="password" name="newPassword" required minlength="8"></label>
+        <button class="btn btn-primary" type="submit">Trocar minha senha</button>
+        <p class="msg" id="passwordMsg"></p>
+      </form>
+    </section>
+  </main>
+
+  <p class="wrap footer-note">Curadas para Amar · Painel da equipe — acesso restrito. <a href="/">Voltar ao site</a></p>
+</div>
+<script src="/admin.js"></script>
+</body>
+</html>
