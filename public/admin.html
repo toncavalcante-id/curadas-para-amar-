@@ -26,13 +26,13 @@
     <section class="card auth-card">
       <h1 id="authTitle">Entrar no painel</h1>
       <p id="authHelp">Acesso restrito à equipe. Só administradores criam contas — não existe cadastro público.</p>
-      <form id="loginForm">
+      <form id="loginForm" class="form">
         <label>Usuário <input type="text" name="username" required autocomplete="username" placeholder="seu usuário"></label>
         <label>Senha <input type="password" name="password" required autocomplete="current-password" placeholder="sua senha"></label>
         <button class="btn btn-primary" type="submit">Entrar</button>
         <p class="msg" id="loginMsg" role="status"></p>
       </form>
-      <form id="setupForm" hidden>
+      <form id="setupForm" class="form" hidden>
         <p><strong>Primeiro acesso:</strong> crie a conta administradora. Ela será a única que pode criar contas para a equipe. Guarde bem usuário e senha.</p>
         <label>Nome <input type="text" name="name" required placeholder="Ex.: Wellington"></label>
         <label>Usuário <input type="text" name="username" required autocomplete="username" placeholder="Ex.: wellington"></label>
