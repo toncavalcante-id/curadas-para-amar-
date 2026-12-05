@@ -1,0 +1,20 @@
+# Deploy gratuito no Render (https://render.com) — recomendado.
+# 1) Suba este diretório para um repositório Git (GitHub/GitLab).
+# 2) No Render: New + → Web Service → conecte o repositório.
+# 3) Runtime: Node · Build Command: (vazio) · Start Command: node server.mjs
+# 4) Instance Type: Free.
+# 5) Environment: NODE_VERSION=24 (ou 22) · PORT é definido pelo Render sozinho.
+# Atenção: no plano gratuito o disco é efêmero — o banco SQLite e as fotos
+# enviadas pelo painel são apagadas quando o serviço reinicia/dorme.
+# Para produção definitiva, use um disco persistente (Render, plano pago)
+# ou migre o banco para Postgres (ver README, seção "Banco de dados").
+services:
+  - type: web
+    name: curadas-para-amar
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "24"

@@ -1,0 +1,8 @@
+node_modules/
+.env
+data/curadas.db
+data/curadas.db-wal
+data/curadas.db-shm
+data/curadas.json
+public/uploads/*
+!public/uploads/.gitkeep
