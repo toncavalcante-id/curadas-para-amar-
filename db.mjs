@@ -42,7 +42,17 @@ export function hashToken(token) {
 const SESSION_DAYS = 7;
 
 function loadSeed() {
-  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'seed.json'), 'utf8'));
+  try {
+    return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'seed.json'), 'utf8'));
+  } catch {
+    // Se o seed.json não foi enviado ao repositório, sobe com conteúdo vazio
+    // em vez de derrubar o deploy — o painel pode cadastrar tudo depois.
+    console.log('[db] seed.json não encontrado, usando seed vazio');
+    return {
+      settings: { aboutBig: '', aboutText: '', encounterAudience: '', encounterDateText: '', encounterDesc: '', encounterLocationText: '', encounterPriceText: '', encounterTitle: 'Curadas para Amar', instagramUrl: '', verse: '', verseRef: '', welcomeText: '', whatsappText: '' },
+      gallery: [], posts: [], products: [],
+    };
+  }
 }
 
 // ---------------------------------------------------------------- SQLite ----
