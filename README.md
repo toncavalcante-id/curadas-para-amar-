@@ -190,6 +190,12 @@ Salve e aguarde o redeploy ficar **Live**.
   tudo em `data/seed.json`, que alimenta o banco na primeira execução.
 - Última edição registrada sem preço: 3º Encontro, 28/11/2026, pregadora
   Ziza Fernandes, tema “O Teu Amor me trouxe de volta”.
+- **Topo transparente:** no topo da página o header é transparente e fica
+  por cima da foto do carrossel (logo e menu em branco, com sombra para
+  leitura); ao rolar para além do carrossel ele volta ao fundo claro
+  (`rgba(253,246,241,.96)`, menu em vinho). A troca é feita pela classe
+  `scrolled` no header (`public/app.js`, função `updateHeader()`); com o
+  menu móvel aberto o header também fica sólido (classe `menu-open`).
 
 ## Estrutura
 

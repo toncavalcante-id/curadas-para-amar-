@@ -24,17 +24,31 @@ img{max-width:100%;display:block}
 .btn-outline{background:transparent;color:var(--terra)}
 .btn-outline:hover{background:var(--rosa-soft)}
 
-/* Header */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(253,246,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rosa-line)}
+/* Header — transparente sobre o carrossel no topo, sólido ao rolar.
+   No topo a foto sobe até em cima e o menu fica branco por cima dela;
+   ao rolar para além do carrossel, .scrolled (via app.js) devolve o
+   fundo claro atual. .menu-open faz o mesmo com o menu móvel aberto. */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;border-bottom:1px solid transparent;transition:background .3s ease,border-color .3s ease}
+.site-header.scrolled,.site-header.menu-open{background:rgba(253,246,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rosa-line)}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--vinho)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65)}
 .brand-logo{width:52px;height:52px;border-radius:50%;object-fit:cover}
 .brand-name{font-size:1.35rem;font-style:italic}
 .main-nav{display:flex;gap:18px;align-items:center}
-.main-nav a{text-decoration:none;color:var(--ink);font-size:.98rem}
-.main-nav a:hover{color:var(--terra)}
-.nav-cta{border:2px solid var(--terra);border-radius:999px;padding:6px 14px;color:var(--terra)!important}
-.menu-btn{display:none;background:none;border:1px solid var(--rosa-line);border-radius:10px;font-size:1.3rem;padding:6px 12px;cursor:pointer;color:var(--vinho)}
+.main-nav a{text-decoration:none;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65);font-size:.98rem}
+.main-nav a:hover{color:#ffe9d6}
+.nav-cta{border:2px solid #fff;border-radius:999px;padding:6px 14px;color:#fff!important}
+.nav-cta:hover{background:rgba(255,255,255,.15)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);border-radius:10px;font-size:1.3rem;padding:6px 12px;cursor:pointer;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+/* Estado sólido: cores atuais do site */
+.site-header.scrolled .brand,.site-header.menu-open .brand{color:var(--vinho);text-shadow:none}
+.site-header.scrolled .main-nav a,.site-header.menu-open .main-nav a{color:var(--ink);text-shadow:none}
+.site-header.scrolled .main-nav a:hover,.site-header.menu-open .main-nav a:hover{color:var(--terra)}
+.site-header.scrolled .nav-cta,.site-header.menu-open .nav-cta{border-color:var(--terra);color:var(--terra)!important;text-shadow:none}
+.site-header.scrolled .nav-cta:hover,.site-header.menu-open .nav-cta:hover{background:transparent}
+.site-header.scrolled .menu-btn,.site-header.menu-open .menu-btn{color:var(--vinho);border-color:var(--rosa-line);text-shadow:none}
+/* O topo fixo não ocupa mais espaço no fluxo; âncoras não ficam escondidas atrás dele */
+section[id]{scroll-margin-top:84px}
 
 /* Carrossel estilo portal */
 .carousel{background:#2b1a17}
@@ -42,7 +56,7 @@ img{max-width:100%;display:block}
 .carousel-track{display:flex;transition:transform .55s ease}
 .carousel-slide{position:relative;min-width:100%;height:min(68vh,560px)}
 .carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.carousel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72))}
+.carousel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 28%,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72))}
 .carousel-caption{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;padding:24px max(20px,calc((100vw - 1100px)/2 + 20px)) 30px}
 .carousel-tag{display:inline-block;background:var(--terra);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px}
 .carousel-caption h2{color:#fff;font-size:clamp(1.5rem,3.4vw,2.5rem);margin:0 0 8px;max-width:760px}
@@ -152,6 +166,10 @@ img{max-width:100%;display:block}
   .menu-btn{display:block}
   .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--rosa-bg);flex-direction:column;align-items:flex-start;padding:14px 20px;border-bottom:1px solid var(--rosa-line);gap:12px}
   .main-nav.open{display:flex}
+  /* O painel do menu móvel é claro, então os links voltam à cor escura nele */
+  .main-nav a{color:var(--ink);text-shadow:none}
+  .main-nav a:hover{color:var(--terra)}
+  .main-nav .nav-cta{border-color:var(--terra);color:var(--terra)!important;text-shadow:none}
   .encounter-grid,.interest-grid,.footer-in{grid-template-columns:1fr}
   .carousel-slide{height:56vh;min-height:380px}
   .section{padding:44px 0}

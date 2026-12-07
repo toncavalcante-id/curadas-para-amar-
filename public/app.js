@@ -208,8 +208,29 @@ $('#menuBtn').addEventListener('click', () => {
   const nav = $('#mainNav');
   nav.classList.toggle('open');
   $('#menuBtn').setAttribute('aria-expanded', nav.classList.contains('open'));
+  // Com o menu móvel aberto o topo fica sólido, para o painel claro não
+  // ficar solto sobre a foto.
+  $('.site-header').classList.toggle('menu-open', nav.classList.contains('open'));
 });
-$$('#mainNav a').forEach((a) => a.addEventListener('click', () => $('#mainNav').classList.remove('open')));
+$$('#mainNav a').forEach((a) => a.addEventListener('click', () => {
+  $('#mainNav').classList.remove('open');
+  $('.site-header').classList.remove('menu-open');
+}));
+
+// ------------------------------ topo transparente ------------------------------
+// No topo o header é transparente sobre o carrossel; ao rolar para além do
+// carrossel ele volta ao fundo claro. O limiar é a altura do carrossel
+// menos a altura do header, recalculado no resize.
+const headerEl = $('.site-header');
+const carouselEl = $('#carousel');
+function updateHeader() {
+  if (!headerEl || !carouselEl) return;
+  const threshold = Math.max(0, carouselEl.offsetHeight - headerEl.offsetHeight - 8);
+  headerEl.classList.toggle('scrolled', window.scrollY > threshold);
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', updateHeader);
+updateHeader();
 
 loadSite().catch((err) => {
   $('#welcomeText').textContent = 'Não foi possível carregar o conteúdo agora. Atualize a página — se o problema continuar, fale com a equipe pelo Instagram @curadasparaamar_sn.';
