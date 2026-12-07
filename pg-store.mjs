@@ -188,6 +188,30 @@ export async function createPgStore({ pool: injectedPool } = {}) {
     console.log('[db] Postgres: seed inicial carregado');
   }
 
+  // Sincronização deploy-only das imagens do carrossel.
+  // O seed só alimenta o banco quando ele está vazio, então trocar a foto
+  // de um slide no seed não mudava o site ao vivo — era preciso um segundo
+  // passo no painel. Agora, a cada startup, só o campo `image` dos itens
+  // do carrossel (identificados pelo assetKey, que não muda quando a foto
+  // é trocada) é copiado do seed para o banco. Todo o resto — título,
+  // texto, etiqueta, legenda e categoria, inclusive edições feitas no
+  // painel — fica intocado. Se a foto foi excluída no painel (assetKey sem
+  // linha no banco), nada é recriado.
+  {
+    const seed = loadSeed();
+    const rows = await q('SELECT id, asset_key, image FROM gallery');
+    let changed = 0;
+    for (const it of seed.gallery || []) {
+      if (!it.isCarousel || !it.assetKey || !it.image) continue;
+      const row = rows.find((r) => r.asset_key === it.assetKey);
+      if (row && row.image !== it.image) {
+        await q('UPDATE gallery SET image=$1 WHERE id=$2', [it.image, row.id]);
+        changed++;
+      }
+    }
+    if (changed) console.log(`[db] carrossel: ${changed} imagem(ns) sincronizada(s) do seed (títulos/textos do painel preservados)`);
+  }
+
   return {
     kind: 'postgres',
     pool, // exposto só para testes/fechamento; o app usa a interface abaixo

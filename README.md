@@ -238,7 +238,10 @@ efêmero, e se perderia no reinício. Para incluir uma foto nova:
    `encontro`, `destaque` ou `loja`), `isCarousel` (`true` se for para
    o carrossel da home) e `sortOrder`.
 3. Suba para o GitHub e aguarde o deploy no Render: a foto aparece no
-   site e no painel.
+   site e no painel. **Troca de foto do carrossel é só deploy:** a cada
+   startup o servidor sincroniza só o campo `image` dos slides (pelo
+   `assetKey`) do `seed.json` para o banco — não precisa ir no painel, e
+   as legendas e textos editados no painel não se perdem.
 4. Depois disso, a **legenda, a categoria e os textos do carrossel**
    dessa foto podem ser editados no painel (aba Galeria → Editar), porque
    essas informações ficam no banco Neon e persistem.

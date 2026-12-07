@@ -121,6 +121,30 @@ async function createSqliteStore() {
   };
   seedIfEmpty();
 
+  // Sincronização deploy-only das imagens do carrossel.
+  // O seed.json só alimenta o banco quando ele está vazio, então trocar a
+  // foto de um slide no seed não mudava o site ao vivo — era preciso um
+  // segundo passo no painel. Agora, a cada startup, só o campo `image` dos
+  // itens do carrossel (identificados pelo assetKey, que não muda quando a
+  // foto é trocada) é copiado do seed para o banco. Todo o resto — título,
+  // texto, etiqueta, legenda e categoria, inclusive edições feitas no
+  // painel — fica intocado. Se a foto foi excluída no painel (assetKey sem
+  // linha no banco), nada é recriado. Fotos novas (assetKey novo) continuam
+  // entrando só no seed inicial, como antes.
+  const syncCarouselImages = () => {
+    const seed = loadSeed();
+    const rows = db.prepare('SELECT id, assetKey, image FROM gallery').all();
+    const upd = db.prepare('UPDATE gallery SET image=? WHERE id=?');
+    let changed = 0;
+    for (const it of seed.gallery || []) {
+      if (!it.isCarousel || !it.assetKey || !it.image) continue;
+      const row = rows.find((r) => r.assetKey === it.assetKey);
+      if (row && row.image !== it.image) { upd.run(it.image, row.id); changed++; }
+    }
+    if (changed) console.log(`[db] carrossel: ${changed} imagem(ns) sincronizada(s) do seed (títulos/textos do painel preservados)`);
+  };
+  syncCarouselImages();
+
   const row = (stmt, ...a) => stmt.get(...a) || null;
   const all = (stmt, ...a) => stmt.all(...a);
   const normGallery = (r) => r && { ...r, isCarousel: !!r.isCarousel };
@@ -261,6 +285,19 @@ function createJsonStore() {
     const tmp = JSON_PATH + '.tmp';
     fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
     fs.renameSync(tmp, JSON_PATH);
+  }
+  // Sincronização deploy-only das imagens do carrossel: igual à do SQLite
+  // (ver createSqliteStore) — só o campo `image`, por assetKey, do seed
+  // para o banco; títulos, textos, legendas e categorias do painel ficam.
+  {
+    const seed = loadSeed();
+    let changed = 0;
+    for (const it of seed.gallery || []) {
+      if (!it.isCarousel || !it.assetKey || !it.image) continue;
+      const row = data.gallery.find((g) => g.assetKey === it.assetKey);
+      if (row && row.image !== it.image) { row.image = it.image; changed++; }
+    }
+    if (changed) { save(); console.log(`[db] carrossel: ${changed} imagem(ns) sincronizada(s) do seed (títulos/textos do painel preservados)`); }
   }
   const byId = (arr, id) => arr.find((x) => x.id === Number(id)) || null;
   const pub = (u) => u && { id: u.id, username: u.username, name: u.name, role: u.role, active: !!u.active, createdAt: u.createdAt };
