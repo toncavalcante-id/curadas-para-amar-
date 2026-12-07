@@ -1,20 +1,41 @@
-# Deploy gratuito no Render (https://render.com) — recomendado.
+# Deploy no Render (https://render.com) — solução GRATUITA, sem disco pago.
 # 1) Suba este diretório para um repositório Git (GitHub/GitLab).
 # 2) No Render: New + → Web Service → conecte o repositório.
-# 3) Runtime: Node · Build Command: (vazio) · Start Command: node server.mjs
-# 4) Instance Type: Free.
-# 5) Environment: NODE_VERSION=24 (ou 22) · PORT é definido pelo Render sozinho.
-# Atenção: no plano gratuito o disco é efêmero — o banco SQLite e as fotos
-# enviadas pelo painel são apagadas quando o serviço reinicia/dorme.
-# Para produção definitiva, use um disco persistente (Render, plano pago)
-# ou migre o banco para Postgres (ver README, seção "Banco de dados").
+# 3) Runtime: Node · Build Command: npm ci --omit=dev · Start Command: node server.mjs
+# 4) Instance Type: Free (US$ 0) — o site dorme após 15 min sem acesso e
+#    acorda em ~50 s na primeira visita; é só isso, o site não cai.
+# 5) Persistência gratuita (sem disco pago) — banco Neon (Postgres gratuito):
+#    crie o projeto no Neon (ver README), copie a connection string e cole
+#    como DATABASE_URL nas variáveis do Render. Aí o painel todo (conteúdos,
+#    fotos, produtos, textos, contas e interessadas) sobrevive a reinícios.
+#    Sem DATABASE_URL, o app usa o SQLite local efêmero (comportamento antigo).
+#    - Login do painel: variável PANEL_USERS (abaixo, sync: false — os
+#      valores são preenchidos no painel do Render, nunca no repositório).
+#      Só quem tem acesso ao Render cria, troca ou remove contas. As contas
+#      PANEL_USERS continuam funcionando por cima do Neon, com prioridade.
+#    - Interessadas: com o Neon, a lista vive no banco; o Google Planilhas
+#      via Apps Script (SHEETS_WEBHOOK_URL) continua como opção — se estiver
+#      definido, o formulário grava na planilha em vez do banco.
+#    - Atenção: as FOTOS enviadas pelo painel (public/uploads) continuam no
+#      disco efêmero do Free e se perdem no reinício — o Neon guarda só os
+#      dados (textos, registros). Próximo passo: Neon Object Storage ou
+#      Cloudinary gratuito (ver README).
+# 6) Environment: NODE_VERSION=24 · PORT é definido pelo Render.
 services:
   - type: web
     name: curadas-para-amar
     runtime: node
     plan: free
-    buildCommand: ""
+    buildCommand: npm ci --omit=dev
     startCommand: node server.mjs
     envVars:
       - key: NODE_VERSION
         value: "24"
+      - key: DATABASE_URL
+        sync: false
+      - key: PANEL_USERS
+        sync: false
+      - key: SHEETS_WEBHOOK_URL
+        sync: false
+      - key: SHEETS_URL
+        sync: false

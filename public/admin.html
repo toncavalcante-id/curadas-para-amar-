@@ -65,6 +65,7 @@
     <section class="tab" id="tab-interests" hidden>
       <h2>Interessadas na próxima edição (2027)</h2>
       <p>Lista de quem deixou o nome em “Tenho interesse”. Não é inscrição — é só a lista para avisar quando surgirem as informações.</p>
+      <p class="hint" id="interestsSheetsNote" hidden>Esta lista está salva no Google Planilhas. <a id="interestsSheetsLink" href="#" target="_blank" rel="noopener">Abrir a planilha</a></p>
       <div class="row">
         <button class="btn btn-outline" id="exportCsvBtn">Baixar CSV</button>
         <button class="btn btn-ghost" id="reloadInterestsBtn">Atualizar</button>
@@ -102,8 +103,9 @@
 
     <section class="tab" id="tab-gallery" hidden>
       <h2>Galeria &amp; carrossel</h2>
-      <form class="card form" id="uploadForm">
-        <label>Foto (JPG, PNG ou WebP, até 8 MB) <input type="file" id="uploadFile" accept="image/jpeg,image/png,image/webp" required></label>
+      <p class="card">Fotos novas não são enviadas por aqui: no plano gratuito o arquivo iria para o disco temporário do Render e se perderia no reinício. Para incluir uma foto nova, envie o arquivo pelo GitHub ou peça ao Muse — ele entra em <code>public/images/</code> e aparece na galeria. Aqui você pode editar legenda, categoria e textos do carrossel das fotos que já existem: essas informações ficam no banco e não se perdem.</p>
+      <form class="card form" id="galleryEditForm" hidden>
+        <input type="hidden" name="id">
         <label>Legenda <input type="text" name="caption" placeholder="Ex.: Mulheres em oração"></label>
         <label>Categoria
           <select name="category">
@@ -117,8 +119,11 @@
         <label>Texto do carrossel (só se for destaque) <input type="text" name="carouselTitle" placeholder="Título do slide"></label>
         <label>Descrição do carrossel <input type="text" name="carouselText" placeholder="Texto curto do slide"></label>
         <label>Etiqueta do carrossel <input type="text" name="carouselTag" placeholder="Ex.: Encontro anual"></label>
-        <button class="btn btn-primary" type="submit">Enviar foto</button>
-        <p class="msg" id="uploadMsg"></p>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Salvar edição</button>
+          <button class="btn btn-ghost" type="button" id="galleryCancelBtn">Cancelar</button>
+        </div>
+        <p class="msg" id="galleryMsg"></p>
       </form>
       <div id="galleryList" class="grid"></div>
     </section>
@@ -167,6 +172,7 @@
     <section class="tab" id="tab-users" hidden>
       <h2>Contas de acesso</h2>
       <p>Só administradores veem esta aba. <strong>Editor</strong> edita o site, mas não cria contas. <strong>Administrador</strong> pode tudo, inclusive criar outros administradores.</p>
+      <p class="hint" id="usersEnvNote" hidden>As contas são gerenciadas pela variável <strong>PANEL_USERS</strong> no Render — só quem tem acesso ao Render cria, troca ou remove contas. O formulário abaixo fica desativado nesse modo.</p>
       <form class="card form" id="userForm">
         <label>Nome <input type="text" name="name" required></label>
         <label>Usuário <input type="text" name="username" required></label>

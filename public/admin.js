@@ -42,7 +42,23 @@ function showPanel() {
   $('#logoutBtn').hidden = false;
   $('#whoami').textContent = `${me.name || me.username} · ${me.role === 'admin' ? 'administrador' : 'editor'}`;
   $('#usersTabBtn').style.display = me.role === 'admin' ? '' : 'none';
+  loadConfig();
   loadOverview();
+}
+async function loadConfig() {
+  try {
+    const cfg = await api('/api/admin/config');
+    if (cfg.sheetsEnabled) {
+      $('#interestsSheetsNote').hidden = false;
+      if (cfg.sheetsUrl) $('#interestsSheetsLink').href = cfg.sheetsUrl;
+      else $('#interestsSheetsLink').textContent = 'Abrir a planilha no Google';
+    }
+    if (cfg.panelUsersManagedByEnv) {
+      $('#usersEnvNote').hidden = false;
+      const f = $('#userForm');
+      f.querySelectorAll('input, select, button').forEach((el) => { el.disabled = true; });
+    }
+  } catch { /* sem config, o painel segue normal */ }
 }
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -99,8 +115,10 @@ async function loadInterests() {
   $('#interestsEmpty').hidden = list.length > 0;
   $$('[data-del-interest]').forEach((b) => b.addEventListener('click', async () => {
     if (!confirm('Excluir este nome da lista?')) return;
-    await api('/api/admin/interests/' + b.dataset.delInterest, { method: 'DELETE' });
-    loadInterests();
+    try {
+      await api('/api/admin/interests/' + b.dataset.delInterest, { method: 'DELETE' });
+      loadInterests();
+    } catch (err) { alert(err.message); }
   }));
 }
 $('#reloadInterestsBtn').addEventListener('click', loadInterests);
@@ -156,10 +174,21 @@ async function loadGallery() {
       <p><strong>${esc(g.caption || '(sem legenda)')}</strong></p>
       <p><span class="badge ${g.isCarousel ? 'green' : ''}">${g.isCarousel ? 'No carrossel' : esc(g.category)}</span></p>
       <div class="row">
+        <button class="btn btn-outline btn-sm" data-edit-gallery="${g.id}">Editar</button>
         <button class="btn btn-outline btn-sm" data-toggle-carousel="${g.id}">${g.isCarousel ? 'Tirar do carrossel' : 'Pôr no carrossel'}</button>
         <button class="btn btn-ghost btn-sm" data-del-gallery="${g.id}">Excluir</button>
       </div>
     </div></div>`).join('');
+  $$('[data-edit-gallery]').forEach((b) => b.addEventListener('click', () => {
+    const g = list.find((x) => String(x.id) === b.dataset.editGallery);
+    const f = $('#galleryEditForm');
+    f.hidden = false;
+    f.id.value = g.id; f.caption.value = g.caption || ''; f.category.value = g.category || 'galeria';
+    f.isCarousel.checked = !!g.isCarousel; f.carouselTitle.value = g.carouselTitle || '';
+    f.carouselText.value = g.carouselText || ''; f.carouselTag.value = g.carouselTag || '';
+    setMsg($('#galleryMsg'), '');
+    f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
   $$('[data-toggle-carousel]').forEach((b) => b.addEventListener('click', async () => {
     const g = list.find((x) => String(x.id) === b.dataset.toggleCarousel);
     await api('/api/admin/gallery/' + g.id, { method: 'PUT', body: JSON.stringify({ isCarousel: !g.isCarousel }) });
@@ -171,26 +200,25 @@ async function loadGallery() {
     loadGallery();
   }));
 }
-$('#uploadForm').addEventListener('submit', async (e) => {
+// Editar legenda/categoria/textos do carrossel de uma foto que já existe.
+// (Upload de foto nova pelo painel foi desativado: o arquivo se perderia no
+// reinício do plano gratuito — fotos novas entram pelo GitHub/Muse.)
+$('#galleryEditForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const file = $('#uploadFile').files[0];
-  if (!file) { setMsg($('#uploadMsg'), 'Escolha uma foto.', false); return; }
   const fd = new FormData(e.target);
-  const dataUrl = await new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(r.result);
-    r.onerror = reject;
-    r.readAsDataURL(file);
-  });
   try {
-    await api('/api/admin/gallery/upload', { method: 'POST', body: JSON.stringify({
-      data: dataUrl, caption: fd.get('caption'), category: fd.get('category'),
+    await api('/api/admin/gallery/' + fd.get('id'), { method: 'PUT', body: JSON.stringify({
+      caption: fd.get('caption'), category: fd.get('category'),
       isCarousel: fd.get('isCarousel') === 'on', carouselTitle: fd.get('carouselTitle'),
       carouselText: fd.get('carouselText'), carouselTag: fd.get('carouselTag'),
     }) });
-    setMsg($('#uploadMsg'), 'Foto enviada.');
-    e.target.reset(); loadGallery();
-  } catch (err) { setMsg($('#uploadMsg'), err.message, false); }
+    setMsg($('#galleryMsg'), 'Edição salva.');
+    e.target.reset(); e.target.hidden = true; loadGallery();
+  } catch (err) { setMsg($('#galleryMsg'), err.message, false); }
+});
+$('#galleryCancelBtn').addEventListener('click', () => {
+  const f = $('#galleryEditForm');
+  f.reset(); f.hidden = true; setMsg($('#galleryMsg'), '');
 });
 
 // ------------------------------ lojinha ------------------------------

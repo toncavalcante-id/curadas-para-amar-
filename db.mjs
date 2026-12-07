@@ -1,7 +1,10 @@
 // Camada de dados do Curadas para Amar.
-// Banco principal: SQLite (node:sqlite, embutido no Node 22+), arquivo único em data/curadas.db.
-// Fallback automático: se o Node não tiver node:sqlite (Node < 22.5), usa um arquivo
-// JSON (data/curadas.json) com a mesma interface — o restante do app não percebe a troca.
+// Banco principal quando DATABASE_URL está definida: Neon (Postgres gratuito),
+// em pg-store.mjs — as edições do painel passam a sobreviver a reinícios do
+// Render Free. Sem DATABASE_URL: SQLite (node:sqlite, embutido no Node 22+),
+// arquivo único em data/curadas.db. Fallback automático: se o Node não tiver
+// node:sqlite (Node < 22.5), usa um arquivo JSON (data/curadas.json) com a
+// mesma interface — o restante do app não percebe a troca.
 //
 // Tabelas: settings (1 linha), gallery, posts, products, interests, users, sessions.
 // Senhas: PBKDF2-SHA256 (100 mil iterações). Sessões: token aleatório, hash SHA-256, 7 dias.
@@ -307,6 +310,15 @@ function createJsonStore() {
 }
 
 export async function createStore() {
+  // Neon (Postgres gratuito): se DATABASE_URL estiver definida, o banco
+  // principal é o Neon — edições do painel, contas e interessadas passam a
+  // sobreviver a reinícios/deploys do Render Free. Se a conexão falhar, o
+  // erro é explícito e o servidor não sobe (cair em silêncio para o SQLite
+  // local faria as edições se perderem de novo, sem ninguém perceber).
+  if ((process.env.DATABASE_URL || '').trim()) {
+    const { createPgStore } = await import('./pg-store.mjs');
+    return createPgStore();
+  }
   try {
     const store = await createSqliteStore();
     console.log('[db] SQLite em', DB_PATH);

@@ -1,7 +1,7 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY package.json ./
-# Sem dependências: não há npm install.
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 COPY . .
 RUN mkdir -p data public/uploads
 EXPOSE 3000
