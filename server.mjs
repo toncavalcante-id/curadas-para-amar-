@@ -268,7 +268,7 @@ const server = http.createServer(async (req, res) => {
         settings: await store.getSettings(),
         gallery: await store.listGallery(),
         posts: await store.listPosts(),
-        products: await store.listProducts().filter((p) => p.active),
+        products: (await store.listProducts()).filter((p) => p.active),
       });
     }
 
@@ -497,7 +497,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname.startsWith('/api/admin/gallery/') && method === 'DELETE') {
       if (!await requireAuth(req)) return send(res, 401, { error: 'Sessão expirada. Entre novamente.' });
       const id = pathname.split('/').pop();
-      const it = await store.listGallery().find((g) => String(g.id) === String(id));
+      const it = (await store.listGallery()).find((g) => String(g.id) === String(id));
       await store.deleteGallery(id);
       if (it?.image?.startsWith('/uploads/')) {
         const f = path.join(PUBLIC_DIR, it.image);
@@ -553,7 +553,7 @@ const server = http.createServer(async (req, res) => {
         if (String(body.password).length < 8) return send(res, 400, { error: 'A nova senha precisa ter ao menos 8 caracteres.' });
         patch.passwordHash = hashPassword(String(body.password));
       }
-      if (String(admin.id) === String(id) && patch.role === 'editor' && await listAllUsers().filter((u) => u.role === "admin" && u.active).length <= 1) {
+      if (String(admin.id) === String(id) && patch.role === 'editor' && (await listAllUsers()).filter((u) => u.role === "admin" && u.active).length <= 1) {
         return send(res, 400, { error: 'Não é possível rebaixar o último administrador ativo.' });
       }
       return send(res, 200, await store.updateUser(id, patch));
@@ -566,7 +566,7 @@ const server = http.createServer(async (req, res) => {
       if (String(admin.id) === String(id)) return send(res, 400, { error: 'Você não pode excluir a própria conta.' });
       const target = await store.findUserById(id);
       if (!target) return send(res, 404, { error: 'Conta não encontrada.' });
-      if (target.role === 'admin' && await listAllUsers().filter((u) => u.role === "admin" && u.active).length <= 1) {
+      if (target.role === 'admin' && (await listAllUsers()).filter((u) => u.role === "admin" && u.active).length <= 1) {
         return send(res, 400, { error: 'Não é possível excluir o último administrador.' });
       }
       await store.deleteUser(id);
