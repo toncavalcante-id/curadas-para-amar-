@@ -43,11 +43,23 @@ function renderAll() {
 }
 
 // ------------------------------ carrossel ------------------------------
+// ------------------------------ carrossel ------------------------------
+// Recorte vertical só para o celular (o slide 16:9 corta demais no
+// retrato): slide 2 mostra o crucifixo sem o texto do telão, que ficava
+// por baixo do texto do slide; slide 3 centra a pregadora, que fica na
+// borda direita da foto 16:9. Desktop usa a foto 16:9 de sempre.
+const MOBILE_IMAGES = {
+  2: '/images/carrossel-2-telao-crucifixo-mobile.jpg',
+  3: '/images/carrossel-3-pregadora-costas-mobile.jpg',
+};
 function buildCarousel() {
   const track = $('#carouselTrack');
   track.innerHTML = carousel.map((g, i) => `
     <div class="carousel-slide slide-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${carousel.length}">
-      <img src="${esc(g.image)}" alt="${esc(g.caption || '')}" loading="${i === 0 ? 'eager' : 'lazy'}">
+      <picture>
+        ${MOBILE_IMAGES[i + 1] ? `<source media="(max-width: 820px)" srcset="${MOBILE_IMAGES[i + 1]}">` : ''}
+        <img src="${esc(g.image)}" alt="${esc(g.caption || '')}" loading="${i === 0 ? 'eager' : 'lazy'}">
+      </picture>
       <div class="carousel-caption">
         ${g.carouselTag ? `<span class="carousel-tag">${esc(g.carouselTag)}</span>` : ''}
         <h2>${esc(g.carouselTitle || g.caption || '')}</h2>
@@ -60,8 +72,15 @@ function buildCarousel() {
       <b>${esc(g.carouselTag || 'Destaque')}</b>${esc((g.carouselTitle || g.caption || '').slice(0, 42))}
     </button>`).join('');
   $$('.carousel-thumb').forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.i), true)));
+  // Bolinhas de navegação (só aparecem no celular; no computador os
+  // cartões continuam). Os cartões repetem etiqueta + título do slide,
+  // então no celular nada se perde ao trocá-los pelas bolinhas.
+  $('#carouselDots').innerHTML = carousel.map((g, i) => `
+    <button class="carousel-dot" role="tab" data-i="${i}" aria-label="Ir para o slide ${i + 1}: ${esc(g.carouselTitle || g.caption || '')}"></button>`).join('');
+  $$('.carousel-dot').forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.i), true)));
   goTo(0, false);
   startAutoplay();
+  updateHeader();
 }
 
 function goTo(i, user = false) {
@@ -69,6 +88,7 @@ function goTo(i, user = false) {
   $('#carouselTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
   $('#carouselCounter').textContent = `${currentSlide + 1} / ${carousel.length}`;
   $$('.carousel-thumb').forEach((b, j) => b.classList.toggle('active', j === currentSlide));
+  $$('.carousel-dot').forEach((b, j) => b.classList.toggle('active', j === currentSlide));
   const bar = $('#carouselProgress');
   bar.style.transition = 'none'; bar.style.width = '0';
   requestAnimationFrame(() => {
@@ -223,9 +243,14 @@ $$('#mainNav a').forEach((a) => a.addEventListener('click', () => {
 // menos a altura do header, recalculado no resize.
 const headerEl = $('.site-header');
 const carouselEl = $('#carousel');
+const carouselViewportEl = $('#carouselViewport');
 function updateHeader() {
   if (!headerEl || !carouselEl) return;
-  const threshold = Math.max(0, carouselEl.offsetHeight - headerEl.offsetHeight - 8);
+  // Limiar = altura da foto do carrossel (só a viewport, sem a barra de
+  // navegação) menos a altura do header. Antes usava a altura da seção
+  // inteira, que incluía a barra alta dos cartões no celular.
+  const viewportH = carouselViewportEl ? carouselViewportEl.offsetHeight : carouselEl.offsetHeight;
+  const threshold = Math.max(0, viewportH - headerEl.offsetHeight - 8);
   headerEl.classList.toggle('scrolled', window.scrollY > threshold);
 }
 window.addEventListener('scroll', updateHeader, { passive: true });

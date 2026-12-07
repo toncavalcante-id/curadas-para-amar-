@@ -289,6 +289,25 @@ o crucifixo), slides 3 e 4 em `center 20%`; no celular o slide 3 usa
 trocar uma foto, confira se o assunto dela continua no centro com
 esses focos — se não, ajuste o recorte, não o código.
 
+**Celular (2026-12-07):** abaixo do carrossel os 4 cartões viram
+bolinhas de navegação — os cartões repetem etiqueta + título do slide,
+então nada se perde. A legenda fica mais compacta (folga lateral de
+64px, para o título não passar por baixo das setas, que ficam menores)
+e os slides 2 e 3 usam um recorte vertical próprio
+(`carrossel-2-telao-crucifixo-mobile.jpg`, só o crucifixo, sem o texto
+do telão que ficava por baixo do texto do slide; e
+`carrossel-3-pregadora-costas-mobile.jpg`, com a pregadora no centro),
+servido via `<picture>` em `app.js` (`MOBILE_IMAGES`). No computador
+nada disso muda: cartões e fotos 16:9 continuam.
+
+**Cache do navegador:** `server.mjs` serve `.css` e `.js` com
+`no-cache` (antes era `max-age=86400`, e o celular do Tom ficou com o
+CSS antigo em cache — foi isso que fez o topo parecer branco e a
+Foto 3 aparecer cortada no centro, mesmo com o deploy novo no ar).
+`index.html` também referencia os arquivos com `?v=3`; ao mudar
+CSS/JS de novo, suba esse número para forçar o celular a buscar o
+arquivo novo.
+
 ## Rodar localmente
 
 ```bash

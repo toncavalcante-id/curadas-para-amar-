@@ -55,6 +55,7 @@ section[id]{scroll-margin-top:84px}
 .carousel-viewport{position:relative;overflow:hidden}
 .carousel-track{display:flex;transition:transform .55s ease}
 .carousel-slide{position:relative;min-width:100%;height:min(68vh,560px)}
+.carousel-slide picture{display:block;width:100%;height:100%}
 .carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
 /* Foco por slide (sobrevive ao deploy; não é editável pelo painel):
    slide 1 aprovado como está (30%); slide 2 com folga no topo para o
@@ -80,6 +81,11 @@ section[id]{scroll-margin-top:84px}
 .carousel-thumb{flex:1;min-width:0;text-align:left;background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:10px;color:#f6e8e0;padding:8px 10px;cursor:pointer;font-family:inherit;font-size:.85rem;line-height:1.3}
 .carousel-thumb.active{border-color:var(--terra);background:rgba(180,85,47,.35)}
 .carousel-thumb b{display:block;font-size:.8rem;color:#ffd9c7}
+/* Bolinhas de navegação — só no celular (ver @media abaixo). No
+   computador os cartões continuam. */
+.carousel-dots{display:none}
+.carousel-dot{width:10px;height:10px;border-radius:999px;border:none;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:width .25s ease,background .25s ease}
+.carousel-dot.active{width:24px;background:#fff}
 
 /* Boas-vindas */
 .welcome{text-align:center;padding:56px 20px 8px}
@@ -181,7 +187,24 @@ section[id]{scroll-margin-top:84px}
   .encounter-grid,.interest-grid,.footer-in{grid-template-columns:1fr}
   .carousel-slide{height:56vh;min-height:380px}
   /* No celular o slide 3 é quase quadrado: sem isso, a pregadora, que
-     está na borda direita da foto, sumia do enquadramento. */
+     está na borda direita da foto, sumia do enquadramento. O recorte
+     vertical próprio (via <picture> em app.js) é o que garante isso;
+     esta regra fica como reserva caso o recorte não carregue. */
   .carousel-slide.slide-3 img{object-position:80% 20%}
+  /* Título cortado pelas setas: a legenda ganha folga lateral maior que
+     as setas (36px + 8px), título e texto menores e sombra para ler por
+     cima da foto. As setas ficam menores e mais para a borda. */
+  .carousel-caption{padding:18px 64px 22px}
+  .carousel-caption h2{font-size:1.35rem;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+  .carousel-caption p{font-size:.95rem;margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+  .carousel-caption .btn{padding:10px 18px;font-size:.95rem}
+  .carousel-arrow{width:36px;height:36px;font-size:1.4rem}
+  .carousel-arrow.prev{left:8px}.carousel-arrow.next{right:8px}
+  /* Cartões → bolinhas no celular: os cartões repetem etiqueta + título
+     do slide, então some com eles e mostra as bolinhas. A barra fica
+     compacta (só contador, Pausar e bolinhas) e não empurra o resto. */
+  .carousel-bar{padding:10px 16px;gap:12px}
+  .carousel-thumbs{display:none}
+  .carousel-dots{display:flex;gap:8px;align-items:center;flex:1;justify-content:center}
   .section{padding:44px 0}
 }

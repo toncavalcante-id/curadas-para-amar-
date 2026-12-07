@@ -243,7 +243,7 @@ function serveStatic(req, res, pathname) {
   const ext = path.extname(file).toLowerCase();
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
-    'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400',
+    'Cache-Control': ext === '.html' ? 'no-cache' : (ext === '.css' || ext === '.js' ? 'no-cache' : 'public, max-age=86400'),
     'X-Content-Type-Options': 'nosniff',
   });
   fs.createReadStream(file).pipe(res);
