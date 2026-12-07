@@ -271,6 +271,24 @@ Exemplo: “Foto `oracao-2027.jpg`, vai para a **galeria**, legenda
 **carrossel**, legenda ‘Abraço diante do altar’, título ‘Uma comunidade
 que reza’, texto ‘Mulheres reunidas…’, etiqueta ‘Comunidade’.”
 
+### Padrão de foto do carrossel (para passar à equipe)
+
+1. Foto sempre **horizontal, 16:9** — nunca vertical.
+2. Tamanho mínimo **1600 x 900 px**; ideal **1920 x 1080 px**.
+3. O assunto principal (pessoa, crucifixo, telão) tem que estar **no centro** da foto.
+4. Deixe **folga em cima**: os primeiros 15% da foto ficam atrás do menu transparente.
+5. Deixe **folga embaixo**: os últimos 30% da foto ficam atrás do título e do texto do slide.
+6. Nada importante nas bordas laterais: no celular, as laterais são cortadas.
+7. Evite texto pequeno na foto: o título do slide já vai por cima dela.
+
+**Foco por slide (código, `public/styles.css` + `public/app.js`):** cada
+slide tem uma classe `slide-1` a `slide-4` e um `object-position` próprio
+— slide 1 em `center 30%`, slide 2 em `center 10%` (folga no topo para
+o crucifixo), slides 3 e 4 em `center 20%`; no celular o slide 3 usa
+`80% 20%` para a pregadora, que está na borda direita, não sumir. Ao
+trocar uma foto, confira se o assunto dela continua no centro com
+esses focos — se não, ajuste o recorte, não o código.
+
 ## Rodar localmente
 
 ```bash

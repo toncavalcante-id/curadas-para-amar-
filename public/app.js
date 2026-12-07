@@ -46,7 +46,7 @@ function renderAll() {
 function buildCarousel() {
   const track = $('#carouselTrack');
   track.innerHTML = carousel.map((g, i) => `
-    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${carousel.length}">
+    <div class="carousel-slide slide-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${carousel.length}">
       <img src="${esc(g.image)}" alt="${esc(g.caption || '')}" loading="${i === 0 ? 'eager' : 'lazy'}">
       <div class="carousel-caption">
         ${g.carouselTag ? `<span class="carousel-tag">${esc(g.carouselTag)}</span>` : ''}

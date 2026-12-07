@@ -55,7 +55,15 @@ section[id]{scroll-margin-top:84px}
 .carousel-viewport{position:relative;overflow:hidden}
 .carousel-track{display:flex;transition:transform .55s ease}
 .carousel-slide{position:relative;min-width:100%;height:min(68vh,560px)}
-.carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+/* Foco por slide (sobrevive ao deploy; não é editável pelo painel):
+   slide 1 aprovado como está (30%); slide 2 com folga no topo para o
+   crucifixo não ficar atrás do menu transparente; slides 3 e 4 com a
+   cabeça das pessoas um pouco mais abaixo no enquadramento. */
+.carousel-slide.slide-1 img{object-position:center 30%}
+.carousel-slide.slide-2 img{object-position:center 10%}
+.carousel-slide.slide-3 img{object-position:center 20%}
+.carousel-slide.slide-4 img{object-position:center 20%}
 .carousel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 28%,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72))}
 .carousel-caption{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;padding:24px max(20px,calc((100vw - 1100px)/2 + 20px)) 30px}
 .carousel-tag{display:inline-block;background:var(--terra);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px}
@@ -172,5 +180,8 @@ section[id]{scroll-margin-top:84px}
   .main-nav .nav-cta{border-color:var(--terra);color:var(--terra)!important;text-shadow:none}
   .encounter-grid,.interest-grid,.footer-in{grid-template-columns:1fr}
   .carousel-slide{height:56vh;min-height:380px}
+  /* No celular o slide 3 é quase quadrado: sem isso, a pregadora, que
+     está na borda direita da foto, sumia do enquadramento. */
+  .carousel-slide.slide-3 img{object-position:80% 20%}
   .section{padding:44px 0}
 }
